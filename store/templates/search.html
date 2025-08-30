@@ -1,0 +1,75 @@
+{%  extends 'base.html' %}
+
+{%  block content %}
+
+    {% block head %}
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/search.css' %}">
+
+    {% endblock head %}
+
+
+
+     <!--==================== SEARCH ====================-->
+     <div class="input-container">
+         <form action="{% url 'search' %}" method="POST" >
+
+            {% csrf_token %}
+            <input type="text"  class="input" placeholder="Search Products" name='search' id='search' >
+            <span class="icon"> 
+
+               <button class="button" type="submit">Search</button>
+
+            </span>
+            {{ form.as_p }}
+
+      </form>
+     </div>
+
+         
+ {% if searched %}
+         <div class="card__container">
+            {% for product in searched %}  
+            <article>
+               <!-- CARD PRODUCT -->
+               <div class="card__product">
+                  <img src="{{product.image.url}}" alt="image" class="card__img">
+   
+                  <div>
+                     <h3 class="card__name">{{product.name}}</h3>
+                     <span class="card__price">${{product.price}}</span>
+                  </div>
+               </div>
+
+               <!-- POPUP MODAL -->
+               <div class="modal">
+                  <div class="modal__card">
+                     <i class="ri-close-large-line modal__close"></i>
+
+                     <img src="{{product.image.url}}" alt="image" class="modal__img">
+
+                     <div>
+                        <h3 class="modal__name">{{product.name}}</h3>
+                        <p class="modal__info">
+                           {{product.description}}
+                        </p>
+                        <span class="modal__price">${{product.price}}</span>
+                     </div>
+
+                     <div class="modal__buttons">
+                        <button class="modal__button modal__button-ghost">Buy Now</button>
+                        <button class="modal__button" id="add-cart" value="{{ product.id }}" type="button">Add to Cart</button>
+                     </div>
+                  </div>
+               </div>
+            </article>
+            {% endfor %}
+        
+         </div>
+      </section>
+      
+{% endif %}
+
+      {%  endblock %}

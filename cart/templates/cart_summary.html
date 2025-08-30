@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+
+
+{% if cart_props %}
+
+<section class="container">
+
+    <h2 class="container__title">Your Cart</h2>
+
+    <div class="card__container">
+       {% for product in cart_props %}  
+       <article>
+          <!-- CARD PRODUCT -->
+          <div class="card__product">
+             <img src="{{product.image.url}}" alt="image" class="card__img">
+
+             <div>
+                <h3 class="card__name">{{product.name}}</h3>
+                <span class="card__price">${{product.price}}</span>
+             </div>
+
+            
+
+          </div>
+          
+          <div class="row justify-content-center">
+            <div class="col-md-2">Quantity:</div>
+                        <div class="col-md-2">
+                        <select class="form-select form-select-sm login__input"  id="select{{product.id}}">
+                          
+                           {% for key ,value in quantities.items %}
+                                 {% if key  == product.id|slugify %}
+                                    <option selected >{{value}}</option> 
+                                  {% endif %}
+                                  
+                           {% endfor %}
+                           <option value="1">1</option>
+                           <option value="2">2</option>
+                           <option value="3">3</option>
+                           <option value="4">4</option>
+                           <option value="5">5</option>
+
+                        </select>
+                        </div>
+                    </div>
+
+                    
+
+          <!-- POPUP MODAL -->
+          <div class="modal">
+             <div class="modal__card">
+                <i class="ri-close-large-line modal__close"></i>
+
+                <img src="{{product.image.url}}" alt="image" class="modal__img">
+
+                <div>
+                   <h3 class="modal__name">{{product.name}}</h3>
+                   <p class="modal__info">
+                      {{product.description}}
+                   </p>
+                   <span class="modal__price">${{product.price}}</span>
+                </div>
+
+                <div class="modal__buttons">
+                   <button class="modal__button modal__button-ghost">Buy Now</button>
+                   <button class="modal__button remove_cart " id="update-cart" data-index="{{ product.id }}" type="button">Update</button>
+                   <button class="modal__button remove_cart " id="remove-cart" value="{{ product.id }}" type="button">Remove</button>
+                </div>
+             </div>
+          </div>
+       </article>
+       {% endfor %} 
+
+       Total:GHC{{ cart_total}}
+
+      <a href="{% url 'checkout' %}">
+         <button type="submit" class="login__button checkout__button" >Checkout</button>
+      </a>
+       
+   
+    </div>
+ </section>
+ 
+
+{% else %}
+<br><br><br><br><br><br><br><br><br>
+ 
+<span>There is nothing in your cart</span>
+
+{% endif %}
+
+
+<script>
+    //Select Element on click
+    $(document).on('click' ,'#update-cart' ,function(e){
+       e.preventDefault();
+
+      
+       var productid = $(this).data('index');
+
+       //DOING AJAX THING
+       $.ajax({
+          type : 'POST',
+          url: "{% url 'cart_update' %}",
+          data: {
+             product_id :  $(this).data('index'),
+             product_qty: $('#select' , productid , 'option:selected').text(),
+             csrfmiddlewaretoken: '{{ csrf_token }}',
+             action : 'post',
+          },
+          success: function(json){
+                location.reload();
+             
+          },
+          errror: function(xhr, errmsg ,err){
+             
+          }
+
+       });
+
+    })
+
+
+
+    //Select Element on click
+    $(document).on('click' ,'#remove-cart' ,function(e){
+       e.preventDefault();
+
+
+       //DOING AJAX THING
+       $.ajax({
+          type : 'POST',
+          url: "{% url 'cart__delete' %}",
+          data: {
+             product_id : $(this).val(),
+             csrfmiddlewaretoken: '{{ csrf_token }}',
+             action : 'post',
+          },
+          success: function(json){
+            /*  document.getElementById('cart_quantity').
+                textContent = json.qty */
+                location.reload();
+             
+          },
+          errror: function(xhr, errmsg ,err){
+             
+          }
+
+       });
+
+    })
+
+  
+ </script>
+
+{% endblock %}

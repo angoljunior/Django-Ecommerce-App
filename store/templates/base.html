@@ -1,0 +1,45 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ===================IMAGE===================== -->
+    <link rel="icon" type="image/x-icon" href="{% static 'images/cart.png' %}">
+
+
+  <!--  =================CSS================ -->
+  <link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+  <!--  ==========REMIXICON===================== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.css" integrity="sha512-OQDNdI5rpnZ0BRhhJc+btbbtnxaj+LdQFeh0V9/igiEPDiWE2fG+ZsXl0JEH+bjXKPJ3zcXqNyP4/F/NegVdZg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- ======================JQUERY==================== -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script> 
+    <title>Ecommerce App</title>
+</head>
+<body>
+  {% include 'navbar.html' %}
+
+
+  {% block content %}
+
+
+  {% endblock %}
+  
+
+  {% include 'footer.html' %}
+  
+   <!--  =============JS======== -->
+     <script src="{% static  'js/navbar.js' %}"></script>
+
+
+     <script src="{% static  'js/home.js' %}"></script>
+
+     <script src="https://js.paystack.co/v2/inline.js"></script>
+     
+    
+</body>
+</html>

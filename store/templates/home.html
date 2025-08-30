@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{%  block content %}
+
+  
+
+      <section class="container">
+         <h2 class="container__title">Select Your Product</h2>
+
+         <div>
+
+            {% for message in messages %}
+        
+            <h5 class="messages__name" id="messages-name">{{ message }}</h5> 
+         
+            {% endfor %}
+        
+        </div>
+
+         
+
+         <div class="card__container">
+            {% for product in products %}  
+            <article>
+               <!-- CARD PRODUCT -->
+               <div class="card__product">
+                  <img src="{{product.image.url}}" alt="image" class="card__img">
+   
+                  <div>
+                     <h3 class="card__name">{{product.name}}</h3>
+                     <span class="card__price">${{product.price}}</span>
+                  </div>
+               </div>
+               <div class="row justify-content-center">
+                  <div class="col-md-2">Quantity:</div>
+                              <div class="col-md-2">
+                              <select class="form-select form-select-sm login__input" id="qty__cart_{{ product.id }}">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                              </select>
+                              </div>
+                          </div>
+
+               <!-- POPUP MODAL -->
+               <div class="modal">
+                  <div class="modal__card">
+                     <i class="ri-close-large-line modal__close"></i>
+
+                     <img src="{{product.image.url}}" alt="image" class="modal__img">
+
+                     <div>
+                        <h3 class="modal__name">{{product.name}}</h3>
+                        <p class="modal__info">
+                           {{product.description}}
+                        </p>
+                        <span class="modal__price">${{product.price}}</span>
+                     </div>
+
+                     <div class="modal__buttons">
+                        <button class="modal__button modal__button-ghost">Buy Now</button>
+                        <button class="modal__button" id="add-cart" value="{{ product.id }}" type="button">Add to Cart</button>
+                     </div>
+                  </div>
+               </div>
+            </article>
+            
+            {% endfor %}
+        
+         </div>
+      </section>
+      
+
+   <script>
+      //Select Element on click
+      $(document).on('click' ,'#add-cart', function(e){
+    e.preventDefault();
+
+    var productid = $(this).val();
+    var selectedQty = $('#qty__cart_' + productid + ' option:selected').text();
+
+    //DOING AJAX THING
+    $.ajax({
+        type: 'POST',
+        url: "{% url 'cart__add' %}",
+        data: {
+            product_id: productid,
+            product_qty: selectedQty,
+            csrfmiddlewaretoken: '{{ csrf_token }}',
+            action: 'post',
+        },
+        success: function(json){
+            document.getElementById('cart_quantity').textContent = json.qty;
+            setTimeout(function() {
+                location.reload();
+            }, 500);
+        },
+        error: function(xhr, errmsg, err){
+            console.log(xhr.status + ": " + xhr.responseText); // Debugging message
+        }
+    });
+});
+
+   </script>
+
+{%  endblock %}

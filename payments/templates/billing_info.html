@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="container__title">Checkout</h2>
+
+{% if cart_props %}
+    <form id="paymentForm" class="login__form">
+        {% for product in cart_props %}
+            {{ product.name }}: ${{ product.price }}
+            <br/>
+            <small>
+                Quantity: 
+                {% for key, value in quantities.items %}
+                    {% if key == product.id|slugify %}
+                        {{ value }}
+                    {% endif %}
+                {% endfor %}
+            </small>
+            <br/><br/>
+            Total: ${{ cart_total }}
+        {% endfor %}
+        
+        <div>
+            <label for="email-address">Email</label>
+            <input type="email" id="email-address"  class="login__input" />
+        </div>
+        
+        <div>
+            <label for="amount">Amount (in GHS)</label>
+            <input type="number" id="amount" value="{{ cart_total }}" class="login__input" readonly />
+        </div>
+
+        <button type="submit" class="login__button">Pay Now</button>
+    </form>
+{% endif %}
+
+<br><br><br>
+
+<div class="login__form">
+    <h2 style="font-weight: bold;">Shipping Info</h2>
+    Name: {{ shipping_info.shipping_full_name }}<br/>
+    Email: {{ shipping_info.shipping_email }}<br/>
+    Address 1: {{ shipping_info.shipping_address1 }}<br/>
+    Address 2: {{ shipping_info.shipping_address2 }}<br/>
+    City: {{ shipping_info.shipping_city }}<br/>
+    State: {{ shipping_info.shipping_state }}<br/>
+    Zipcode: {{ shipping_info.shipping_zipcode }}<br/>
+    Country: {{ shipping_info.shipping_country }}<br/>
+</div>
+
+<br><br><br>
+
+
+
+<script src="https://js.paystack.co/v1/inline.js"></script>
+
+<script>
+    const paymentForm = document.getElementById('paymentForm');
+    paymentForm.addEventListener("submit", payWithPaystack, false);
+
+    function payWithPaystack(e) {
+        e.preventDefault();
+
+        let handler = PaystackPop.setup({
+            key: 'pk_test_18aacf8d95f189d8c8e9bedfa7b9787cd5978da5'
+            , // Replace with your public key
+            currency: 'GHS',
+            email: document.getElementById("email-address").value,
+            amount: document.getElementById("amount").value * 100, // Amount in kobo
+            ref: ''+Math.floor((Math.random() * 1000000000) + 1), // Generate a unique reference
+            onClose: function() {
+                alert('Window closed.');
+            },
+            callback: function(response) {
+                let message = 'Payment complete! Reference: ' + response.reference;
+                alert(message);
+            }
+        });
+
+        handler.openIframe();
+    }
+</script>
+
+{% endblock %}

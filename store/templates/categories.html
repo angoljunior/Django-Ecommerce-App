@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{%  block content %}
+
+  
+
+      <section class="container">
+         <h2 class="container__title">Select Your Product</h2>
+
+      
+         <div class="card__container">
+            {% for product in products %}
+            <article>
+               <!-- CARD PRODUCT -->
+               <div class="card__product">
+                  <img src="{{product.image.url}}" alt="image" class="card__img">
+   
+                  <div>
+                     <h3 class="card__name">{{product.name}}</h3>
+                     <span class="card__price">${{product.price}}</span>
+                  </div>
+               </div>
+
+               <!-- POPUP MODAL -->
+               <div class="modal">
+                  <div class="modal__card">
+                     <i class="ri-close-large-line modal__close"></i>
+
+                     <img src="{{product.image.url}}" alt="image" class="modal__img">
+
+                     <div>
+                        <h3 class="modal__name">{{product.name}}</h3>
+                        <p class="modal__info">
+                           {{product.description}}
+                        </p>
+                        <span class="modal__price">${{product.price}}</span>
+                     </div>
+
+                     <div class="modal__buttons">
+                        <button class="modal__button modal__button-ghost">Buy Now</button>
+                        <button class="modal__button">Add to Cart</button>
+                     </div>
+                  </div>
+               </div>
+            </article>
+
+          {% endfor %}
+         </div>
+      </section>
+    
+
+      {%  endblock %}
